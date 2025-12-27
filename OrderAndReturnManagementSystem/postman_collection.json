@@ -1,0 +1,116 @@
+{
+  "info": {
+    "_postman_id": "arti-curated-order-return",
+    "name": "ArtiCurated Order & Return API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerId\": \"cust-123\",\n  \"shippingAddress\": \"123 Artisan Lane, Handmade City\",\n  \"items\": [\n    {\n      \"sku\": \"VASE-001\",\n      \"name\": \"Handmade Ceramic Vase\",\n      \"quantity\": 1,\n      \"unitPrice\": 125.00\n    }\n  ]\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/orders", "host": ["{{baseUrl}}"], "path": ["api","orders"] }
+      }
+    },
+    {
+      "name": "Get Order",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/orders/:id", "host": ["{{baseUrl}}"], "path": ["api","orders",":id"] }
+      }
+    },
+    {
+      "name": "Transition Order State",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{ \"targetState\": \"PAID\", \"changedBy\": \"user-1\", \"note\": \"payment received\" }" },
+        "url": { "raw": "{{baseUrl}}/api/orders/:id/transition", "host": ["{{baseUrl}}"], "path": ["api","orders",":id","transition"] }
+      }
+    },
+    {
+      "name": "Initiate Return",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{ \"reason\": \"Changed my mind\", \"requestedBy\": \"cust-123\" }" },
+        "url": { "raw": "{{baseUrl}}/api/orders/:orderId/returns", "host": ["{{baseUrl}}"], "path": ["api","orders",":orderId","returns"] }
+      }
+    },
+    {
+      "name": "Get Return",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/returns/:id", "host": ["{{baseUrl}}"], "path": ["api","returns",":id"] }
+      }
+    },
+    {
+      "name": "Approve Return",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{ \"managerId\": \"mgr1\", \"note\": \"approved\" }" },
+        "url": { "raw": "{{baseUrl}}/api/returns/:id/approve", "host": ["{{baseUrl}}"], "path": ["api","returns",":id","approve"] }
+      }
+    },
+    {
+      "name": "Reject Return",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{ \"managerId\": \"mgr1\", \"note\": \"insufficient reason\" }" },
+        "url": { "raw": "{{baseUrl}}/api/returns/:id/reject", "host": ["{{baseUrl}}"], "path": ["api","returns",":id","reject"] }
+      }
+    },
+    {
+      "name": "Mark Return In-Transit",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{ \"by\": \"customer\", \"note\": \"shipped via carrier\" }" },
+        "url": { "raw": "{{baseUrl}}/api/returns/:id/in-transit", "host": ["{{baseUrl}}"], "path": ["api","returns",":id","in-transit"] }
+      }
+    },
+    {
+      "name": "Mark Return Received",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{ \"by\": \"warehouse\", \"note\": \"received in good condition\" }" },
+        "url": { "raw": "{{baseUrl}}/api/returns/:id/received", "host": ["{{baseUrl}}"], "path": ["api","returns",":id","received"] }
+      }
+    },
+    {
+      "name": "Complete Return (queue refund)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{ \"by\": \"system\", \"note\": \"complete and refund\" }" },
+        "url": { "raw": "{{baseUrl}}/api/returns/:id/complete", "host": ["{{baseUrl}}"], "path": ["api","returns",":id","complete"] }
+      }
+    },
+    {
+      "name": "Mock Refund Endpoint",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{ \"returnNumber\": \"R-123\", \"amount\": 100.00 }" },
+        "url": { "raw": "{{baseUrl}}/mock/payment/refund", "host": ["{{baseUrl}}"], "path": ["mock","payment","refund"] }
+      }
+    }
+  ],
+  "event": [],
+  "variable": [],
+  "auth": {},
+  "protocolProfileBehavior": {}
+}
+
